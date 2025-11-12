@@ -1,0 +1,178 @@
+# https://docs.helix-editor.com/configuration.html
+
+# New default theme (+ light mode/dark mode variants):
+# Using aliases in my shell config for launching Helix,
+# the theme is changed/set to either of: "rose_pine_dawn" or "rose_pine(_moon)"
+theme = "nord"
+# (Previous default themes: nord/nord_light, tokyonight_storm/_day)
+
+[editor]
+auto-save = true
+# Relative as opposed to absolute line numbers for the time being
+# line-number = "relative"
+# Use my configured shell (aliases, PATH etc.) over system/bare POSIX `sh`
+shell = ["zsh", "-c"]
+#completion-timeout = 100  # default is 250 (ms) # did not seem to work/change the behavior (2024-05)!?
+idle-timeout = 100         # default is 250 (ms) 
+completion-trigger-len = 1 # default is 2 (chars)
+cursorline = true
+
+# Inline hints & diagnostics:
+lsp.display-inlay-hints = true
+[editor.inline-diagnostics]
+cursor-line = "hint"
+# Alternatively, for more readability in some (?) cases:
+# [editor.inline-diagnostics]
+# cursor-line = "warning"
+# other-lines = "hint"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+# [editor.file-picker]
+# hidden = false
+
+[editor.soft-wrap]
+enable = true
+
+
+[keys.normal]
+# Bind the "gw" functionality to a single key enter/return
+"ret" = "goto_word"
+
+tab = "move_parent_node_end"
+S-tab = "move_parent_node_start"
+D = "delete_selection_noyank"  # (default Alt-d)
+# Map shift-return to behave like "o" but without entering insert mode.
+# The following two are equivalent when in normal mode:
+# "S-ret" = ["open_below", "normal_mode"]
+"S-ret" = "add_newline_below"
+# Additional/alternative binding for use current selection as search pattern
+# (default: <A-*>):
+# (TODO: maybe swap this and "*" (search_selection_detect_word_boundaries)
+# bindings' default values?)
+"A-+" = "search_selection"
+
+
+# TODO: how to give a label to each of the below commands, e.g. something like
+# "Open yazi" for <Space-q> or "Git" for various commands under <Space-g>?
+# – blocker is: https://github.com/helix-editor/helix/pull/3958 &
+# also discussed here: https://github.com/helix-editor/helix/issues/1752
+
+# Open Yazi (with active file highlighted)
+C-y = [
+  ':sh rm -f /tmp/unique-file',
+  # commands like these may require a self-compiled build to come before the
+  # package manager's in $PATH, e.g.:
+  # ':insert-output ~/src/yazi/target/release/yazi --chooser-file=/tmp/unique-file',
+  ':insert-output yazi --chooser-file=/tmp/unique-file %{buffer_name}',
+  ':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/unique-file}',
+  ':redraw',
+  ':set mouse false',
+  ':set mouse true',
+]
+
+[keys.normal."space"]
+# Open Yazi (without active file highlighted, so that it works on/with an
+# empty buffer; i.e. don't open _at_ a specific file -- instead just the
+# file's working directory -- by omitting the `%{buffer_name}`)
+q = [
+  ':sh rm -f /tmp/unique-file',
+  ':insert-output yazi --chooser-file=/tmp/unique-file',
+  ':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/unique-file}',
+  ':redraw',
+  ':set mouse false',
+  ':set mouse true',
+]
+# The same, for Windows:
+# [keys.normal."space"]
+# q = [
+#   ':sh del C:\unique-file',
+#   ':insert-output yazi.exe %{buffer_name} --chooser-file=C:\unique-file',
+#   ':open %sh{type C:\unique-file}',
+#   ':redraw',
+#   # ':set mouse false',
+#   # ':set mouse true',
+# ]
+# File picker (not explorer) in current file's directory
+O = "file_picker_in_current_buffer_directory"
+
+# TODO: adapt from https://git.sr.ht/~ficd/dotfiles/tree/main/item/.config/helix/config.toml
+# [keys.normal.space.l]
+# open pdf preview for typst
+# p = ':sh ~/.config/helix/scripts/hx-typ-zathura.fish -k %{buffer_name}'
+
+# Various git-related helper commands
+[keys.normal.space.g]
+# Print the current line's git blame information to the statusline.
+# b = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
+# and don't include selected line's contents in output:
+b = ":echo %sh{git blame --date=short -L %{cursor_line},+1 %{buffer_name} | sed -E 's/[0-9]+).*//' | sed 's/(//g'}"
+# alternative blame as normal output
+B = ":sh git -C $(dirname $(realpath %{buffer_name})) blame -L %{cursor_line},%{cursor_line} $(realpath %{buffer_name})"
+# TODO: adapt from https://git.sr.ht/~ficd/dotfiles/tree/main/item/.config/helix/config.toml
+# lazygit
+# g = ":sh footclient -d error lazygit"
+# URL to current line
+# o = ":sh ~/.config/helix/scripts/get_git_provider_url.fish %{buffer_name} %{cursor_line}"
+o = ":sh get-git-provider-url %{buffer_name} %{cursor_line}"
+r = ":reset-diff-change"
+# minimap fun!
+m = ":sh code-minimap %{buffer_name}"
+# Open in browser (from: https://github.com/helix-editor/helix/pull/12527):
+h = ':noop %sh{gh browse "%{buffer_name}:%{cursor_line}" -c=%sh{git rev-parse HEAD}}'
+
+# create a new minor mode bound to `+`
+[keys.normal."+"]
+m = ":run-shell-command make"
+c = ":run-shell-command cargo build"
+t = ":run-shell-command cargo test"
+n = ":run-shell-command node ."
+# TODO: add more like the above for the various JS ecosystem tools' commands…?
+
+
+[keys.select]
+tab = "trim_selections"
+D = "delete_selection_noyank"  # (default Alt-d)
+# Map shift-return to behave like "o" but without entering insert mode.
+"S-ret" = "add_newline_below"
+
+
+[keys.insert]
+# TODO: figure out how to do something like the below, but while still keeping
+# "tab" usable when wanting to insert tab char…
+# tab = { space = "move_parent_node_end" }
+S-tab = "move_parent_node_start"
+
+[keys.insert.j]
+k = "normal_mode"  # Maps `jk` to exit insert mode
+j = "normal_mode"  # Maps `jj` to exit insert mode
+
+
+# Specific to/added because of German keyboard layout:
+[keys.normal.minus]
+f = "flip_selections"             # ` in default config
+l = "ensure_selections_forward"   # Alt-` in default config
+j = "switch_to_lowercase"         # Alt-; in default config
+k = "switch_to_uppercase"         # Alt-: in default config
+[keys.select.minus]
+f = "flip_selections"             # ` in default config
+l = "ensure_selections_forward"   # Alt-` in default config
+j = "switch_to_lowercase"         # Alt-; in default config
+k = "switch_to_uppercase"         # Alt-: in default config
+
+# Rendering characters from
+# https://docs.helix-editor.com/editor.html#editorwhitespace-section:
+[editor.whitespace]
+# Activate/enable with render = "all"
+render = "none"
+[editor.whitespace.characters]
+space = "·"
+nbsp = "⍽"
+tab = "→"
+newline = "⏎"
+tabpad = "·"

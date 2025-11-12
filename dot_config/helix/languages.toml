@@ -1,0 +1,23 @@
+[language-server.texlab.config.texlab.build]
+# brew package TexLab
+# rebuild/compile project after saving a file:
+onSave = true
+# https://github.com/latex-lsp/texlab/wiki/Configuration#texlabbuildauxdirectory:
+# Change default directory for auxiliary files to be placed in (default value was ".").
+args = [
+  # default TexLab build args:
+  "-pdf",
+  "-interaction=nonstopmode",
+  "-synctex=1",
+  "%f",
+  # TODO: add args to prevent directory clutter by placing auxiliary and log files somewhere else – neither of these have worked yet?:
+  # # "-xelatex",
+  # "-aux-dir",
+  # # "-aux-directory",
+  # "latexBuildFiles",
+  # "-out-dir",
+  # # "-output-directory", 
+  # "latexBuildFiles",
+]
+auxDirectory = "latexBuildFiles"
+logDirectory = "latexBuildFiles"
