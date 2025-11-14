@@ -1,0 +1,7 @@
+[opener]
+edit_opener = [{ run = '$EDITOR "$@"', block = true, desc = 'Open with $EDITOR'}]
+
+[open]
+prepend_rules = [
+  { url = "*.eml", use = ["edit_opener"] },
+]
