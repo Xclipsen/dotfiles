@@ -24,4 +24,4 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH=$PATH:/home/la/.cargo/bin
 # From Arch wiki: https://wiki.archlinux.org/title/Kitty#Terminal_issues_with_SSH
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
-alias webup='ssh ionos "webup"'
+alias webupdate='ssh ionos "/root/webup.sh"'
