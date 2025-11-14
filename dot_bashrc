@@ -20,3 +20,4 @@ function y() {
 	rm -f -- "$tmp"
 }
 export PATH="$HOME/.local/bin:$PATH"
+export PATH=$PATH:/home/la/.cargo/bin
