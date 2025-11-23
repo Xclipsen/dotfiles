@@ -26,3 +26,6 @@ export PATH=$PATH:/home/la/.cargo/bin
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 alias webupdate='ssh ionos "/root/webup.sh"'
 alias wetter="curl wttr.in/bad-salzuflen"
+function pdf(){
+	zathura "$@" & disown
+}
