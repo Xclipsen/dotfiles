@@ -1,3 +1,27 @@
+######################################################################
+######################################################################
+
+## Language servers (LSP applications/implementations)
+## (LSP configurations not covered by the default settings)
+
+[language-server]
+
+
+### Defining new language servers
+
+# added for color swatches, https://github.com/helix-editor/helix/pull/12308
+# requires e.g. cargo install uwu_colors, see ~/.config/setup/package-lists/cargo-installs.toml
+color-swatches = { command = "uwu_colors" }
+
+# spellchecker, see https://writewithharper.com/docs/integrations/language-server#Dictionaries
+# + https://writewithharper.com/docs/integrations/helix
+# harper-ls = { command = "harper-ls", args = ["--stdio"] }
+
+# spellchecker, from https://github.com/blopker/codebook#helix:
+codebook = { command = "codebook-lsp", args = ["serve"] }
+
+### Language servers' settings
+
 [language-server.texlab.config.texlab.build]
 # brew package TexLab
 # rebuild/compile project after saving a file:
@@ -21,3 +45,62 @@ args = [
 ]
 auxDirectory = "latexBuildFiles"
 logDirectory = "latexBuildFiles"
+
+[language-server.rust-analyzer.config.check]
+# brew package rust-analyzer
+command = "clippy"
+
+
+######################################################################
+######################################################################
+
+## (Programming) Languages
+
+[[language]]
+name = "markdown"
+# Using the harper-ls spellchecker is not yet feasible for files with more than
+# only English-language text for me:
+language-servers = [
+  "marksman",
+  "rumdl",
+  "color-swatches",
+  "codebook",       # spellchecker
+  # "harper-ls",  # spellchecker
+]
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server", "color-swatches", "harper-ls"]
+formatter = { command = 'prettier', args = ["--parser", "typescript"] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server", "color-swatches", "harper-ls"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+auto-format = true
+
+[[language]]
+name = "json"
+language-servers = ["vscode-json-language-server", "color-swatches"]
+# # Disable prettier for JSON since it'll be machine-written quite often anyway:
+# formatter = { command = 'prettier', args = ["--parser", "json"] }
+
+[[language]]
+name = "html"
+language-servers = [
+  # "harper-ls",
+  "vscode-html-language-server",
+  "superhtml",
+  "tailwindcss-ls",
+  "color-swatches",
+]
+# Disable prettier for HTML, mainly because of its behavior of inserting closing
+# /> on self-closing tags/html elements by default
+# formatter = { command = 'prettier', args = ["--parser", "html"] }
+
+[[language]]
+name = "css"
+language-servers = ["vscode-css-language-server", "color-swatches"]
+formatter = { command = 'prettier', args = ["--parser", "css"] }
+

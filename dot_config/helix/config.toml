@@ -11,7 +11,7 @@ auto-save = true
 # Relative as opposed to absolute line numbers for the time being
 # line-number = "relative"
 # Use my configured shell (aliases, PATH etc.) over system/bare POSIX `sh`
-shell = ["zsh", "-c"]
+shell = ["bash", "-O", "expand_aliases", "-c"]
 #completion-timeout = 100  # default is 250 (ms) # did not seem to work/change the behavior (2024-05)!?
 idle-timeout = 100         # default is 250 (ms) 
 completion-trigger-len = 1 # default is 2 (chars)
@@ -98,6 +98,10 @@ q = [
 #   # ':set mouse false',
 #   # ':set mouse true',
 # ]
+z = [
+  ':w',
+  ':sh xelatex %{buffer_name} && rm $(basename %{buffer_name} .tex).aux $(basename %{buffer_name} .tex).log $(basename %{buffer_name} .tex).out $(basename %{buffer_name} .tex).fls $(basename %{buffer_name} .tex).fdb_latexmk $(basename %{buffer_name} .tex).synctex.gz 2>&1 >/dev/null'
+]
 # File picker (not explorer) in current file's directory
 O = "file_picker_in_current_buffer_directory"
 
