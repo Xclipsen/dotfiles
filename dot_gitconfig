@@ -1,3 +1,5 @@
 [user]
     name = Xclipsen
     email = 101043764+Xclipsen@users.noreply.github.com
+[credential]
+	helper = store

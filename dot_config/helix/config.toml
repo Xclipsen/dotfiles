@@ -1,9 +1,9 @@
-# https://docs.helix-editor.com/configuration.html
+ # https://docs.helix-editor.com/configuration.html
 
 # New default theme (+ light mode/dark mode variants):
 # Using aliases in my shell config for launching Helix,
 # the theme is changed/set to either of: "rose_pine_dawn" or "rose_pine(_moon)"
-theme = "nord"
+theme = "onedarker"
 # (Previous default themes: nord/nord_light, tokyonight_storm/_day)
 
 [editor]

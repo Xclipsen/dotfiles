@@ -6,6 +6,7 @@
 source ~/.local/share/omarchy/default/bash/rc
 
 # Add your own exports, aliases, and functions here.
+
 #
 # Make an alias for invoking commands you use constantly
 # alias p='python'
@@ -26,6 +27,20 @@ export PATH=$PATH:/home/la/.cargo/bin
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 alias webupdate='ssh ionos "/root/webup.sh"'
 alias wetter="curl wttr.in/bad-salzuflen"
+alias hytale='ssh ionos "/root/workspace/hytale/server/Server/start.sh"'
+alias eth='~/bin/eth-toggle'
+alias winboot='~/bin/winboot.sh'
+alias cf='~/bin/fzcfile'
+alias audio-toggle='~/bin/audio-toggle.sh'
+
+
 function pdf(){
 	zathura "$@" & disown
 }
+#
+
+# opencode
+export PATH=/home/la/.opencode/bin:$PATH
+
+# Omarchy overrides
+# [[ -f ~/.config/omarchy/bash/tdl.sh ]] && source ~/.config/omarchy/bash/tdl.sh

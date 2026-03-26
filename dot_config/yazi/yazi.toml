@@ -1,7 +1,18 @@
 [opener]
 edit_opener = [{ run = '$EDITOR "$@"', block = true, desc = 'Open with $EDITOR'}]
+pdf_opener = [{ run = 'zathura "$@" & disown', block = true, desc = 'Open with zathura'}]
+word_office_opener = [{ run = 'doxx "$@"', block = true, desc = "Open Word file in Terminal with doxx" }]
 
 [open]
 prepend_rules = [
+  { url = "*.docx", use = ["word_office_opener"] },
   { url = "*.eml", use = ["edit_opener"] },
+  { url = "*.pdf", use = ["pdf_opener"] },
 ]
+
+# Preview Microsoft Word with doxx
+[[plugin.prepend_previewers]]
+name = "*.docx"
+# TODO: set to use yazi-internal markdown previewer for the result/piped command
+# output instead of glow?
+run = 'piper -- doxx --export markdown "$1" | CLICOLOR_FORCE=1 glow -w=$w -s=dark -'
