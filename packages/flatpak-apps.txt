@@ -1,0 +1,4 @@
+com.discordapp.Discord
+com.nvidia.geforcenow
+org.vinegarhq.Sober
+sh.ppy.osu

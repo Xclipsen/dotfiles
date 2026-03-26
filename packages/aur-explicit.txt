@@ -1,0 +1,17 @@
+brave-nightly-bin
+debtap
+discordo-git
+doxx-git
+harper-git
+http-parser
+marksman-git
+marp-cli
+obs-cli
+peaclock
+r2modman
+shellcheck-bin
+stirling-pdf-bin
+sumatrapdf
+superhtml
+vesktop-bin
+wine-roblox-bin
