@@ -1,0 +1,5 @@
+# Extra autostart processes
+# exec-once = uwsm-app -- my-service
+# exec-once = bash -c "sleep 3; obs --startreplaybuffer --minimize-to-tray"
+exec-once = udiskie -t &
+exec-once = bash -lc 'script="{{ .chezmoi.homeDir }}/.config/hypr/bitwarden-zen-float.sh"; pgrep -f "${script}\$" >/dev/null || "$script"'

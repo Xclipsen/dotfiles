@@ -13,6 +13,7 @@ source ~/.local/share/omarchy/default/bash/rc
 alias q='qalc'
 alias hx='helix'
 alias lg='lazygit'
+alias t3='t3code-nightly'
 export EDITOR=helix
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -22,7 +23,7 @@ function y() {
 	rm -f -- "$tmp"
 }
 export PATH="$HOME/.local/bin:$PATH"
-export PATH=$PATH:/home/la/.cargo/bin
+export PATH="$PATH:$HOME/.cargo/bin"
 # From Arch wiki: https://wiki.archlinux.org/title/Kitty#Terminal_issues_with_SSH
 [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 alias webupdate='ssh ionos "/root/webup.sh"'
@@ -33,6 +34,16 @@ alias winboot='~/bin/winboot.sh'
 alias cf='~/bin/fzcfile'
 alias audio-toggle='~/bin/audio-toggle.sh'
 
+cpw () {
+    local rbw_cmd
+    if [ "$1" = "totp" ]
+    then
+        rbw_cmd="code -i \"\${@:2}\""
+    else
+        rbw_cmd="get -i \"\$@\""
+    fi
+    eval "rbw $rbw_cmd | wl-copy"
+}
 
 function pdf(){
 	zathura "$@" & disown
@@ -40,7 +51,130 @@ function pdf(){
 #
 
 # opencode
-export PATH=/home/la/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # Omarchy overrides
-# [[ -f ~/.config/omarchy/bash/tdl.sh ]] && source ~/.config/omarchy/bash/tdl.sh
+[[ -f ~/.config/omarchy/bash/tdl.sh ]] && source ~/.config/omarchy/bash/tdl.sh
+
+kdl() {
+	[[ -z $1 ]] && { echo "Usage: kdl <ai_command> [<bottom_command>]"; return 1; }
+	[[ -z ${KITTY_WINDOW_ID:-} ]] && { echo "You must run kdl inside kitty."; return 1; }
+
+	local current_dir="$PWD"
+	local editor_window="$KITTY_WINDOW_ID"
+	local ai_window bottom_window
+	local ai="$1"
+	local bottom="$2"
+
+	kitten @ goto-layout splits || return 1
+	bottom_window=$(kitten @ launch --location=hsplit --bias 15 --keep-focus --cwd=current) || return 1
+	ai_window=$(kitten @ launch --location=vsplit --bias 30 --keep-focus --cwd=current) || return 1
+
+	[[ -n $bottom ]] && kitten @ send-text --match "id:$bottom_window" "$bottom\n"
+	kitten @ send-text --match "id:$ai_window" "$ai\n"
+	kitten @ focus-window --match "id:$editor_window"
+	y
+}
+
+__ksdl_slug() {
+	local value="${1,,}"
+
+	value=$(printf '%s' "$value" | tr -cs '[:alnum:]' '-')
+	value="${value#-}"
+	value="${value%-}"
+	printf '%s\n' "${value:-workspace}"
+}
+
+__ksdl_has_session() {
+	local session="$1"
+	local name status
+
+	while IFS=$'\t' read -r name status; do
+		[[ $name == "NAME" || -z $name ]] && continue
+		[[ $name == "$session" ]] && return 0
+	done < <(shpool list 2>/dev/null)
+
+	return 1
+}
+
+__ksdl_attach() {
+	local session="$1"
+	local init_cmd="$2"
+	local bootstrap quoted_bootstrap
+
+	if __ksdl_has_session "$session"; then
+		shpool attach -d . "$session"
+		return
+	fi
+
+	if [[ -n $init_cmd ]]; then
+		bootstrap="${init_cmd}; exec bash"
+		printf -v quoted_bootstrap '%q' "$bootstrap"
+		shpool attach -d . -c "bash -ic $quoted_bootstrap" "$session"
+		return
+	fi
+
+	shpool attach -d . "$session"
+}
+
+ksdl() {
+	[[ -z ${KITTY_WINDOW_ID:-} ]] && { echo "You must run ksdl inside kitty."; return 1; }
+	command -v shpool >/dev/null 2>&1 || { echo "shpool is not installed."; return 1; }
+
+	local current_dir="$PWD"
+	local session_prefix
+	local editor_session ai_session misc_session
+	local editor_cmd ai_cmd misc_cmd
+	local editor_init="" ai_init="" misc_init=""
+	local editor_window="$KITTY_WINDOW_ID"
+	local ai_window misc_window
+	local launch_editor launch_ai launch_misc
+
+	session_prefix=$(__ksdl_slug "$(basename "$current_dir")")
+	editor_session="${session_prefix}-editor"
+	ai_session="${session_prefix}-ai"
+	misc_session="${session_prefix}-misc"
+
+	editor_cmd="${EDITOR:-vi} ."
+	ai_cmd="${1:-opencode}"
+	misc_cmd="${2:-}"
+
+	__ksdl_has_session "$editor_session" || editor_init="$editor_cmd"
+	__ksdl_has_session "$ai_session" || ai_init="$ai_cmd"
+	__ksdl_has_session "$misc_session" || misc_init="$misc_cmd"
+
+	kitten @ goto-layout splits || return 1
+	misc_window=$(kitten @ launch --location=hsplit --bias 15 --keep-focus --cwd=current) || return 1
+	ai_window=$(kitten @ launch --location=vsplit --bias 30 --keep-focus --cwd=current) || return 1
+
+	printf -v launch_misc '__ksdl_attach %q %q\n' "$misc_session" "$misc_init"
+	printf -v launch_ai '__ksdl_attach %q %q\n' "$ai_session" "$ai_init"
+	printf -v launch_editor '__ksdl_attach %q %q\n' "$editor_session" "$editor_init"
+
+	kitten @ send-text --match "id:$misc_window" "$launch_misc"
+	kitten @ send-text --match "id:$ai_window" "$launch_ai"
+	kitten @ send-text --match "id:$editor_window" "$launch_editor"
+	kitten @ focus-window --match "id:$editor_window"
+}
+
+xmodtest() {
+	local project="$HOME/Documents/workspace/Xclipsen Mod Kotlin"
+
+	(
+		builtin cd "$project" &&
+		./gradlew xmodTest
+	) || return 1
+}
+
+xmodov() {
+	local project="$HOME/Documents/workspace/tiktokmod"
+
+	(
+		builtin cd "$project" &&
+		./gradlew xmodOv
+	) || return 1
+}
+
+. "$HOME/.local/share/../bin/env"
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+export PATH=$JAVA_HOME/bin:$PATH

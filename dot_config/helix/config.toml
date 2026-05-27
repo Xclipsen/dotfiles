@@ -3,7 +3,7 @@
 # New default theme (+ light mode/dark mode variants):
 # Using aliases in my shell config for launching Helix,
 # the theme is changed/set to either of: "rose_pine_dawn" or "rose_pine(_moon)"
-theme = "onedarker"
+theme = "onedarker_jump"
 # (Previous default themes: nord/nord_light, tokyonight_storm/_day)
 
 [editor]

@@ -12,7 +12,7 @@ prepend_rules = [
 
 # Preview Microsoft Word with doxx
 [[plugin.prepend_previewers]]
-name = "*.docx"
+url = "*.docx"
 # TODO: set to use yazi-internal markdown previewer for the result/piped command
 # output instead of glow?
 run = 'piper -- doxx --export markdown "$1" | CLICOLOR_FORCE=1 glow -w=$w -s=dark -'

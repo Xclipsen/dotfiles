@@ -85,7 +85,8 @@ tooltip {
 
 #custom-screenrecording-indicator,
 #custom-idle-indicator,
-#custom-notification-silencing-indicator {
+#custom-notification-silencing-indicator,
+#custom-discord-muted {
   min-width: 12px;
   margin-left: 5px;
   margin-right: 0px;
@@ -95,6 +96,21 @@ tooltip {
 
 #custom-screenrecording-indicator.active {
   color: #a55555;
+}
+
+#custom-discord-muted {
+  color: #a55555;
+  min-width: 16px;
+  font-size: 11px;
+  padding: 0 2px;
+  padding-bottom: 0;
+}
+
+#custom-discord-muted.hidden {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: transparent;
 }
 
 #custom-voxtype {

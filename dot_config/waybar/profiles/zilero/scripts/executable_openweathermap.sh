@@ -1,17 +1,21 @@
 #!/bin/bash
 
 # Configuration
-API_KEY="ed9e1f66545f2f25d7bb0655c4116045"
-CITY_ID="468902"
-UNITS="metric"
-LANG="en"
+API_KEY="${OPENWEATHER_API_KEY:-}"
+CITY_ID="${OPENWEATHER_CITY_ID:-468902}"
+UNITS="${OPENWEATHER_UNITS:-metric}"
+LANG="${OPENWEATHER_LANG:-en}"
 
 # Function to check if API key is valid
 check_api_key() {
+    if [[ -z "$API_KEY" ]]; then
+        echo "󰖙 Weather unavailable"
+        exit 1
+    fi
+
     local test_request=$(curl -s "api.openweathermap.org/data/2.5/weather?q=London&appid=$API_KEY")
     if [[ $test_request == *"Invalid API key"* ]]; then
         echo "󰖙 Invalid API key"
-        
         exit 1
     fi
 }
