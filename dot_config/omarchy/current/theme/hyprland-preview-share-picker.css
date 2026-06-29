@@ -1,12 +1,12 @@
-@define-color foreground #ffffff;
+@define-color foreground #e4f2f2;
 @define-color background #121212;
-@define-color accent #928dc8;
-@define-color muted #9e9e9e;
+@define-color accent #5900ff;
+@define-color muted #606868;
 @define-color card_bg #121212;
 @define-color text_dark #121212;
-@define-color accent_hover #cccae7;
-@define-color selected_tab #928dc8;
-@define-color text #ffffff;
+@define-color accent_hover #a0c6ff;
+@define-color selected_tab #5900ff;
+@define-color text #e4f2f2;
 
 * {
   all: unset;

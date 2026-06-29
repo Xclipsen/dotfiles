@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+iface="eno1"
+
+state="$(cat "/sys/class/net/$iface/operstate")"
+if [ "$state" = "up" ]; then
+  /usr/bin/sudo -n /usr/sbin/ip link set dev "$iface" down
+  echo "$iface -> down"
+else
+  /usr/bin/sudo -n /usr/sbin/ip link set dev "$iface" up
+  echo "$iface -> up"
+fi

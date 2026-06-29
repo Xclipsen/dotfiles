@@ -1,56 +1,52 @@
 return {
-    {
-        "bjarneo/aether.nvim",
-        branch = "v2",
-        name = "aether",
-        priority = 1000,
-        opts = {
-            transparent = false,
-            colors = {
-                -- Background colors
-                bg = "#121212",
-                bg_dark = "#121212",
-                bg_highlight = "#9e9e9e",
+  {
+    "bjarneo/aether.nvim",
+    branch = "v3",
+    name = "aether",
+    priority = 1000,
+    opts = {
+      colors = {
+        bg         = "#000003",
+        dark_bg    = "#000002",
+        darker_bg  = "#000002",
+        lighter_bg = "#1a1a1c",
 
-                -- Foreground colors
-                -- fg: Object properties, builtin types, builtin variables, member access, default text
-                fg = "#ffffff",
-                -- fg_dark: Inactive elements, statusline, secondary text
-                fg_dark = "#ffffff",
-                -- comment: Line highlight, gutter elements, disabled states
-                comment = "#9e9e9e",
+        fg         = "#c7efe3",
+        dark_fg    = "#95b3aa",
+        light_fg   = "#cff1e7",
+        bright_fg  = "#d5f3ea",
+        muted      = "#5f6167",
 
-                -- Accent colors
-                -- red: Errors, diagnostics, tags, deletions, breakpoints
-                red = "#b9736f",
-                -- orange: Constants, numbers, current line number, git modifications
-                orange = "#d9adab",
-                -- yellow: Types, classes, constructors, warnings, numbers, booleans
-                yellow = "#cdab98",
-                -- green: Comments, strings, success states, git additions
-                green = "#76c4cb",
-                -- cyan: Parameters, regex, preprocessor, hints, properties
-                cyan = "#8fced6",
-                -- blue: Functions, keywords, directories, links, info diagnostics
-                blue = "#928dc8",
-                -- purple: Storage keywords, special keywords, identifiers, namespaces
-                purple = "#cd98bb",
-                -- magenta: Function declarations, exception handling, tags
-                magenta = "#ecd5e4",
-            },
-        },
-        config = function(_, opts)
-            require("aether").setup(opts)
-            vim.cmd.colorscheme("aether")
+        red        = "#e350f1",
+        yellow     = "#fb68ff",
+        orange     = "#e76af3",
+        green      = "#a38eff",
+        cyan       = "#a691ff",
+        blue       = "#9b84ff",
+        purple     = "#e959f7",
+        brown      = "#8b4092",
 
-            -- Enable hot reload
-            require("aether.hotreload").setup()
-        end,
+        bright_red    = "#ff66ff",
+        bright_yellow = "#ff78ff",
+        bright_green  = "#cbadff",
+        bright_cyan   = "#ceb0ff",
+        bright_blue   = "#c3a2ff",
+        bright_purple = "#ff6fff",
+
+        accent               = "#9b84ff",
+        cursor               = "#c7efe3",
+        foreground           = "#c7efe3",
+        background           = "#000003",
+        selection             = "#1a1a1c",
+        selection_foreground = "#c7efe3",
+        selection_background = "#1a1a1c",
+      },
     },
-    {
-        "LazyVim/LazyVim",
-        opts = {
-            colorscheme = "aether",
-        },
+  },
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "aether",
     },
+  },
 }

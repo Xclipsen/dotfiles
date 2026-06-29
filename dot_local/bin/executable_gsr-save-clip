@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+output_dir="${GSR_REPLAY_DIR:-$HOME/Videos/replay}"
+
+if [[ -L "$output_dir" && ! -e "$output_dir" ]]; then
+  notify-send "Replay unavailable" "Disk not mounted." -u critical -t 7000
+  exit 1
+fi
+
+if [[ -e "$output_dir" && ! -w "$output_dir" ]]; then
+  notify-send "Replay not writable" "$output_dir" -u critical -t 7000
+  exit 1
+fi
+
+if ! pgrep -f "^gpu-screen-recorder" >/dev/null; then
+  notify-send "Replay starting" "Try again in a moment." -t 5000
+  systemctl --user start gsr-replay.service
+  exit 1
+fi
+
+notify-send "Saving replay" "Last 6 minutes." -t 2000
+pkill -SIGUSR1 -f "^gpu-screen-recorder"

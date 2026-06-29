@@ -1,0 +1,15 @@
+[Unit]
+Description=GPU Screen Recorder replay buffer
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/gsr-replay-start
+KillSignal=SIGINT
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

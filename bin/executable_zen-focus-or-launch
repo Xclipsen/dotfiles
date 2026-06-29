@@ -1,0 +1,31 @@
+#!/bin/bash
+
+set -euo pipefail
+
+zen_bin="/opt/zen-browser-bin/zen-bin"
+home_url="https://xclipsen.de/bookmarks/"
+
+if (($# > 0)); then
+  exec "$zen_bin" "$@"
+fi
+
+window_info="$(
+  hyprctl clients -j 2>/dev/null |
+    jq -r '.[] | select((.class == "zen") or (.initialClass == "zen")) | [.address, .workspace.name] | @tsv' |
+    head -n1
+)"
+
+IFS=$'\t' read -r window_address window_workspace <<<"$window_info"
+
+if [[ -n "$window_address" && "$window_address" != "null" ]]; then
+  if [[ "$window_workspace" == special:* ]]; then
+    hyprctl dispatch togglespecialworkspace "${window_workspace#special:}" >/dev/null || true
+  elif [[ -n "$window_workspace" && "$window_workspace" != "null" ]]; then
+    hyprctl dispatch workspace "$window_workspace" >/dev/null || true
+  fi
+
+  hyprctl dispatch focuswindow "address:$window_address" >/dev/null
+  exit 0
+fi
+
+exec "$zen_bin" "$home_url"

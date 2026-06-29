@@ -3,6 +3,8 @@ aalib
 aether
 aichat
 alacritty
+android-tools
+archiso
 base
 base-devel
 bash-completion
@@ -29,6 +31,7 @@ cups-filters
 cups-pdf
 dhcpcd
 dmidecode
+dnsmasq
 docker
 docker-buildx
 docker-compose
@@ -65,6 +68,7 @@ flatpak
 fontconfig
 freerdp
 fzf
+gamescope
 ghostty
 git
 github-cli
@@ -107,6 +111,7 @@ lazydocker
 lazygit
 less
 lib32-gnutls
+lib32-nvidia-580xx-utils
 lib32-vulkan-swrast
 libpulse
 libqalculate
@@ -131,6 +136,7 @@ mediainfo
 mesa-demos
 mesa-utils
 mise
+modrinth-app
 mpv
 mtr
 nano
@@ -148,8 +154,8 @@ nss-mdns
 ntfs-3g
 nvidia-580xx-dkms
 nvidia-580xx-utils
-obsidian
 obs-studio
+obsidian
 omarchy-keyring
 omarchy-walker
 openai-codex-bin
@@ -176,7 +182,9 @@ proxychains-ng
 python-gobject
 python-poetry-core
 python-protobuf
+python-pyclip
 python-terminaltexteffects
+qemu-full
 qt5-wayland
 qt6-tools
 qt6-wayland
@@ -232,6 +240,7 @@ usbmuxd
 uwsm
 v4l2loopback-dkms
 v4l2loopback-utils
+virt-manager
 vlc
 voxtype-bin
 vscode-css-languageserver

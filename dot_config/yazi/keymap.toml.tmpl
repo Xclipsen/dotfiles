@@ -1,0 +1,83 @@
+# cd back to the root of the current Git repository
+# Taken from: https://yazi-rs.github.io/docs/tips/#cd-to-git-root
+[[mgr.prepend_keymap]]
+on = ["g", "w"]
+run = 'cd {{ .chezmoi.homeDir }}/Documents/workspace'
+desc = "Goto workspace"
+
+[[mgr.prepend_keymap]]
+on = ["g", "o"]
+run = 'cd ~/.local/share/Trash/files/'
+desc = "goto Trash"
+
+[[mgr.prepend_keymap]]
+on = ["g", "i"]
+run = 'cd {{ .chezmoi.homeDir }}/instances'
+desc = "Goto Instances"
+
+[[mgr.prepend_keymap]]
+on = ["g", "r"]
+run = 'cd {{ .chezmoi.homeDir }}/Videos/replay'
+desc = "Goto Replays"
+
+[[mgr.prepend_keymap]]
+on = ["g", "v"]
+run = 'cd {{ .chezmoi.homeDir }}/Videos'
+desc = "Goto Videos"
+
+[[mgr.prepend_keymap]]
+on = ["g", "t"]
+run = 'cd {{ .chezmoi.homeDir }}/instances'
+desc = "Goto test instance"
+
+[[mgr.prepend_keymap]]
+on = "ö"
+run = 'shell --block -- lazycut %h'
+desc = "Open hovered file with lazycut"
+
+[[mgr.prepend_keymap]]
+on = ["u"]
+run = 'shell --block -- {{ .chezmoi.homeDir }}/bin/yazi-upload-ionos.sh %s'
+desc = "Upload selected files to ionos:/home/xclipsen/send/"
+
+[[mgr.prepend_keymap]]
+on = "i"
+run = 'shell --orphan -- {{ .chezmoi.homeDir }}/bin/yazi-upload-discord.sh %s'
+desc = "Upload selected files and copy Discord link"
+
+[[mgr.prepend_keymap]]
+on = "I"
+run = 'shell --orphan -- {{ .chezmoi.homeDir }}/bin/yazi-upload-discord.sh %s'
+desc = "Upload selected files and copy Discord link"
+
+[[mgr.prepend_keymap]]
+on = ["c", "u"]
+run = 'shell --block -- cat %s | wl-copy'
+desc = "Copy selected files content"
+
+# [[mgr.prepend_keymap]]
+# on = "y"
+# run = [ "yank", 'shell --orphan -- {{ .chezmoi.homeDir }}/bin/yazi-file-clipboard.py %s %h' ]
+#
+[[mgr.prepend_keymap]]
+on  = "y"
+run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank" ]
+
+[[mgr.prepend_keymap]]
+on = "Y"
+run = 'shell --block -- {{ .chezmoi.homeDir }}/bin/yazi-discord-copy.sh %s'
+desc = "Copy image for Discord"
+
+[[mgr.prepend_keymap]]
+on = "U"
+run = 'shell --block -- {{ .chezmoi.homeDir }}/bin/yazi-upload-ionos.sh %s'
+desc = "Upload selected files to ionos:/home/xclipsen/send/"
+
+[[mgr.prepend_keymap]]
+on  = "<C-p>"
+run = [ 'plugin clipboard -- --action=paste' ]
+
+[[mgr.prepend_keymap]]
+on = ["g", "b"]
+run = 'cd {{ .chezmoi.homeDir }}/bin'
+desc = "Goto bin"

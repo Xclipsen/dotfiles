@@ -9,7 +9,6 @@ http-parser
 marksman-git
 marp-cli
 obs-cli
-opera-gx-bin
 peaclock
 r2modman
 shellcheck-bin

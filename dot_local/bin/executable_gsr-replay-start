@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+
+[[ -f "$HOME/.config/user-dirs.dirs" ]] && source "$HOME/.config/user-dirs.dirs"
+
+output_dir="${GSR_REPLAY_DIR:-$HOME/Videos/replay}"
+
+if [[ -L "$output_dir" && ! -e "$output_dir" ]]; then
+  echo "Replay output is unavailable: $output_dir points to a missing target" >&2
+  exit 0
+fi
+
+mkdir -p "$output_dir"
+
+if [[ ! -w "$output_dir" ]]; then
+  echo "Replay output is not writable: $output_dir" >&2
+  exit 0
+fi
+
+exec gpu-screen-recorder \
+  -w "${GSR_REPLAY_MONITOR:-DP-4}" \
+  -s "${GSR_REPLAY_RESOLUTION:-1920x1080}" \
+  -f "${GSR_REPLAY_FPS:-30}" \
+  -c mp4 \
+  -r "${GSR_REPLAY_SECONDS:-360}" \
+  -a "${GSR_REPLAY_AUDIO:-default_output}" \
+  -bm cbr \
+  -q "${GSR_REPLAY_BITRATE:-15000}" \
+  -k auto \
+  -fm cfr \
+  -fallback-cpu-encoding yes \
+  -sc "$HOME/.local/bin/gsr-replay-saved" \
+  -o "$output_dir"

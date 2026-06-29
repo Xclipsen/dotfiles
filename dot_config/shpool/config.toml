@@ -1,0 +1,6 @@
+prompt_prefix = ""
+default_dir = "."
+
+[[keybinding]]
+binding = "Ctrl-g d"
+action = "detach"

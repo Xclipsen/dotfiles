@@ -45,3 +45,4 @@ fi
 
 sleep 0.05
 pkill -RTMIN+11 waybar
+pkill -RTMIN+14 waybar

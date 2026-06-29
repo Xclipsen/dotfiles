@@ -1,0 +1,5 @@
+eq_preset = "Custom"
+
+eq = [0, 0, 0, 0, 0, 0, 0, 0, 0, 12]
+speed = 1.00
+theme = ""

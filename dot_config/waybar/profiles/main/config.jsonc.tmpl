@@ -9,18 +9,19 @@
     "hyprland/workspaces"
   ],
   "modules-center": [
-    "clock",
-    "custom/discord-muted",
+    "custom/center-status",
+    "custom/upload-cancel",
     "custom/update",
     "custom/voxtype",
-    "custom/weather",
-    "custom/screenrecording-indicator",
     "custom/idle-indicator",
-    "custom/notification-silencing-indicator"
+    "custom/notification-silencing-indicator",
+    "custom/audio-muted",
+    "custom/discord-muted"
   ],
   "modules-right": [
     "group/tray-expander",
     // "disk",
+    "custom/screenrecording-indicator",
     "bluetooth",
     "network",
     "pulseaudio",
@@ -68,6 +69,30 @@
     "signal": 7,
     "interval": 3600
   },
+  "custom/center-status": {
+    "exec": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/center-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "escape": false,
+    "tooltip": true,
+    "on-click": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/center-status-click.sh",
+    "interval": 1,
+    "signal": 13
+  },
+  "custom/upload-cancel": {
+    "exec": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/upload-cancel-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "interval": 1,
+    "signal": 13,
+    "on-click": "{{ .chezmoi.homeDir }}/bin/yazi-upload-discord-cancel.sh"
+  },
+  // "custom/clops-theme": {
+  // "format": "Clops",
+  // "on-click": "omarchy theme set \"Clops\"",
+  // "tooltip-format": "Clops Theme neu anwenden"
+  // },
   "cpu": {
     "interval": 5,
     "format": "{usage:>2}% 󰍛",
@@ -113,6 +138,15 @@
     "interval": 3,
     "signal": 12,
     "on-click": "{{ .chezmoi.homeDir }}/bin/discord-mute-toggle.sh"
+  },
+  "custom/audio-muted": {
+    "exec": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/audio-muted-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "interval": 3,
+    "signal": 14,
+    "on-click": "{{ .chezmoi.homeDir }}/bin/audio-toggle.sh"
   },
   "network": {
     "format-icons": [
@@ -216,8 +250,12 @@
     "tooltip": false
   },
   "custom/screenrecording-indicator": {
-    "on-click": "omarchy-cmd-screenrecord",
-    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "on-click": "sh -c 'gsr-save-clip; pkill -RTMIN+8 waybar 2>/dev/null || true'",
+    "on-click-right": "sh -c 'systemctl --user stop gsr-replay.service; pkill -RTMIN+8 waybar 2>/dev/null || true'",
+    "exec": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/screenrecording-indicator.sh",
+    "format": "{}",
+    "tooltip": true,
+    "interval": 3,
     "signal": 8,
     "return-type": "json"
   },
@@ -236,7 +274,7 @@
   },
   "custom/idle-indicator": {
     "on-click": "omarchy-toggle-idle",
-    "exec": "$OMARCHY_PATH/default/waybar/indicators/idle.sh",
+    "exec": "{{ .chezmoi.homeDir }}/.config/waybar/scripts/idle-indicator.sh",
     "signal": 9,
     "return-type": "json"
   },

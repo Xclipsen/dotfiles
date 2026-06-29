@@ -55,6 +55,11 @@ install_flatpaks() {
   flatpak install -y flathub "${PACKAGE_LINES[@]}"
 }
 
+reload_user_units() {
+  command -v systemctl >/dev/null 2>&1 || return 0
+  systemctl --user daemon-reload >/dev/null 2>&1 || true
+}
+
 restart_desktop_bits() {
   if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     hyprctl reload >/dev/null 2>&1 || true
@@ -70,4 +75,5 @@ PACKAGE_LINES=()
 install_pacman_packages
 install_aur_packages
 install_flatpaks
+reload_user_units
 restart_desktop_bits

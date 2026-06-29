@@ -1,11 +1,11 @@
 @define-color bg #121212;
-@define-color fg #ffffff;
-@define-color gray1 #76c4cb;
-@define-color gray2 #9e9e9e;
-@define-color gray3 #928dc8;
-@define-color gray4 #cdab98;
-@define-color gray5 #cd98bb;
-@define-color fg_bright #ffffff;
+@define-color fg #e4f2f2;
+@define-color gray1 #7499f1;
+@define-color gray2 #606868;
+@define-color gray3 #9d96ff;
+@define-color gray4 #8da3ff;
+@define-color gray5 #c3abe6;
+@define-color fg_bright #c1f7f8;
 
 window {
     background-color: @bg;

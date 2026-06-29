@@ -1,0 +1,9 @@
+include "%H/.local/share/omarchy/default/xcompose"
+
+# Identification
+<Multi_key> <space> <n> : "Leon Joel Arning"
+<Multi_key> <space> <e> : "xclipsen04@gmail.com"
+
+
+<Multi_key> <m> <s> : ":sob:"
+
